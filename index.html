@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Our Google ads</title>
+<meta name="claude:search" content="A phone-first results page for a sports store's Google ads. It shows how many people tapped the store's address or call button, what was spent, each day's clicks, the ads themselves with their links, and what people searched. Blue and white, large numbers, a refresh button.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1220);--ink:light-dark(#101623,#eef2fa);--soft:light-dark(#55607a,#a9b4cc);--line:light-dark(#dbe1ec,#2a3550);--field:light-dark(#eaf1ff,#15203a);--blue:light-dark(#0b57c4,#6ea4ff);--store:light-dark(#e0391b,#ff7a5c);--hero:light-dark(#0b57c4,#0a3f91)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:760px;margin:auto;padding:0 18px}
+section{padding:34px 0}
+h2{font-size:25px;line-height:1.15;margin:0 0 6px;font-weight:800}
+p{margin:0 0 12px;max-width:62ch}.soft{color:var(--soft);font-size:14px}
+a{color:var(--blue)}button,summary{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--store);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b57c4"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Our ads"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+</head><body>
+
+<style>
+.hero{background:var(--hero);color:#fff;padding:18px 0 28px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+.top button{background:#fff;color:#0b3f92;border:0;border-radius:99px;min-height:44px;padding:0 20px;font-weight:800;flex:none}
+.hero h1{font-size:clamp(32px,8vw,48px);line-height:1.05;font-weight:800;margin:20px 0 10px;max-width:15ch}
+.hero p{color:#e3edff}
+.bar{display:flex;gap:2px;height:46px;margin:22px 0 12px}.bar i{display:block;min-width:4px}.bar i:first-child{border-radius:6px 0 0 6px}.bar i:last-child{border-radius:0 6px 6px 0}
+.per{display:flex;gap:6px;margin-top:22px}.per button{background:none;border:1px solid #ffffff80;color:#fff;border-radius:99px;min-height:44px;padding:0 16px;font-size:15px}.per button[aria-pressed=true]{background:#fff;color:#0b3f92;font-weight:800}
+.key a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:46px;border-top:1px solid #ffffff38}.key a span{text-decoration:underline;text-underline-offset:3px}.key b{margin-left:auto;font-size:20px;font-variant-numeric:tabular-nums}.key i{width:14px;height:14px;border-radius:3px;flex:none}
+#msg{background:#fff;color:#101623;border-radius:8px;padding:10px 14px;margin-top:12px;font-size:15px}
+</style>
+<div class="hero"><div class="in">
+ <div class="top"><span id="when"></span><button id="refresh">Refresh</button></div>
+ <div id="msg" role="status" hidden></div>
+ <div class="per" id="per" role="group" aria-label="Period"><button data-n="7">7 days</button><button data-n="30">30 days</button><button data-n="0">All</button></div>
+ <h1 id="head">Loading the latest numbers</h1><p id="sub"></p>
+ <div class="bar" id="bar" aria-hidden="true"></div><div class="key" id="key"></div>
+</div></div>
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:20px 18px}
+.nums b{display:block;font-size:32px;line-height:1.1;font-weight:800}.nums span{font-size:14px;color:var(--soft)}
+.goal{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:24px 0 8px}.goal i{display:block;height:100%;background:var(--blue);min-width:6px}
+</style>
+<section><div class="in">
+ <h2>What it costs</h2>
+ <div class="nums" id="nums"></div>
+ <div class="goal"><i id="goal"></i></div><p class="soft" id="goalt"></p>
+</div></section>
+
+<style>
+.days{background:var(--field)}
+.cols{display:flex;gap:10px;align-items:flex-end;height:210px;margin-top:20px}
+.cols button{flex:1;max-width:120px;background:none;border:0;padding:0;color:inherit;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:14px}
+.cols button b{font-size:19px}.cols u{display:block;margin-top:2px}.cols u:first-of-type{border-radius:4px 4px 0 0}.cols small{border-top:1px solid var(--soft);padding-top:6px;margin-top:0;font-size:13px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin-top:14px}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}
+</style>
+<section class="days"><div class="in">
+ <h2>Clicks each day</h2><p class="soft" id="dayt"></p>
+ <div class="cols" id="cols"></div>
+ <div class="leg"><span><i style="background:var(--store)"></i>Address or call</span><span><i style="background:var(--blue)"></i>Website</span></div>
+</div></section>
+
+<style>
+.ad{border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:16px}
+.ad .t{color:var(--blue);font-size:20px;line-height:1.25;font-weight:600;margin:4px 0 6px}
+.ad .r{display:flex;flex-wrap:wrap;gap:4px 20px;border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.ad .r b{font-size:19px}
+.tap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.tap a{background:var(--field);border-radius:8px;padding:10px;text-align:center;font-size:14px;line-height:1.3;color:var(--ink)}.tap b{display:block;font-size:24px;line-height:1.15}
+.ad h3{font-size:16px;margin:0 0 10px}.go{color:var(--blue);display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+</style>
+<section><div class="in">
+ <h2>The ads people see</h2><p>Shown on Google to people within about 40 km of the store, Lévis included. Each sport runs two versions, to see which one works better. Tap anything to see what it opens. It costs us nothing from here.</p>
+ <div id="ads"></div><p class="soft" style="margin-top:16px" id="off"></p>
+</div></section>
+
+<style>
+.row{display:grid;grid-template-columns:1fr auto;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.row b{font-variant-numeric:tabular-nums}
+details{margin-top:18px;border-top:1px solid var(--line)}summary{min-height:48px;display:flex;align-items:center;font-weight:600;color:var(--blue)}summary::after{content:"+";margin-left:auto;font-size:22px}details[open] summary::after{content:"–"}
+.w{columns:2 150px;font-size:15px;padding:0;margin:0 0 16px;list-style:none}.w li{padding:3px 0;break-inside:avoid}
+</style>
+<section style="padding-top:0"><div class="in">
+ <h2>What people typed before clicking</h2><p class="soft" id="srct"></p>
+ <div id="src"></div>
+ <details><summary>Our keywords that got clicks</summary><div id="kw"></div></details>
+ <details><summary>Every keyword we show up for</summary><div id="all"></div></details>
+</div></section>
+
+<section style="background:var(--field)"><div class="in">
+ <h2>Good to know</h2>
+ <p>We only pay when someone clicks an ad. An address tap opens our store details on Google, and a call tap opens the phone with our number.</p>
+ <details><summary>Put this on your phone like an app</summary><p style="margin-top:6px"><b>iPhone:</b> open this page in Safari, tap Share, then Add to Home Screen.</p><p><b>Android:</b> open it in Chrome, tap the three dots, then Add to Home screen.</p><p class="soft">If you came from Messenger, first choose "Open in browser" in its menu.</p></details>
+</div></section>
+
+<script>{
+const SHEET='1Kn8fdsB0ejzd6gGyaqa9axQ_EMdrFMO0649dSQhPDEM',
+ MAPS='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Sports aux Puces Québec, 900 boul. Pierre-Bertrand, Québec'),TEL='tel:+14186889889',WEB='https://sportsauxpucesquebec.com/',
+ OFFER=600,OFFER_BY='2027-02-25';
+const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
+ cash=n=>'$'+n.toFixed(2),pl=(n,w)=>n+' '+w+(n==1?'':'s'),url=u=>/^https:\/\//.test(u)?u:WEB,
+ day=(s,o)=>new Date(s+'T12:00').toLocaleDateString('en-CA',o);
+let D=null,P=0;
+const link=(h,t)=>`<a href="${e(h)}"${h.startsWith('tel')?'':' target="_blank" rel="noopener"'}>${t}</a>`;
+function draw(){
+ const upd=new Date(D.info.updated),from=new Date();from.setHours(0,0,0,0);from.setDate(from.getDate()-P+1);
+ const days=D.days.filter(d=>!P||new Date(d.d+'T12:00')>=from),sum=k=>days.reduce((a,d)=>a+Number(d[k]),0);
+ const clicks=sum('clicks'),addr=sum('addr'),call=sum('call'),cost=sum('cost'),views=sum('views'),store=addr+call,site=Math.max(0,clicks-store);
+ for(const b of $('per').children)b.setAttribute('aria-pressed',+b.dataset.n==P);
+ $('when').textContent='Updated '+upd.toLocaleString('en-CA',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+(D.info.on?'':'. Ads are paused');
+ $('head').textContent=clicks?`${store} of ${clicks} clicks went straight to the store`:'No clicks in this period';
+ $('sub').textContent=(P?`In the last ${P} days`:'Since '+day(D.info.start,{month:'long',day:'numeric'}))+`, people tapped our address ${pl(addr,'time')} and our call button ${pl(call,'time')}. The rest opened the website.`;
+ const parts=[['Tapped our address',addr,'#ffd43b',MAPS],['Tapped to call',call,'#fff',TEL],['Opened the website',site,'#86b4ff',WEB]];
+ $('bar').innerHTML=parts.filter(p=>p[1]).map(p=>`<i style="flex:${p[1]};background:${p[2]}"></i>`).join('');
+ $('key').innerHTML=parts.map(p=>link(p[3],`<i style="background:${p[2]}"></i><span>${p[0]}</span><b>${p[1]}</b>`)).join('');
+ $('nums').innerHTML=[[cash(cost),'spent'],[clicks?cash(cost/clicks):'–','per click'],[store?cash(cost/store):'–','spent per address or call tap'],[views.toLocaleString('en-CA'),'times our ads were shown']].map(n=>`<div><b>${n[0]}</b><span>${n[1]}</span></div>`).join('');
+ const paid=D.days.filter(d=>d.d<=OFFER_BY).reduce((a,d)=>a+Number(d.cost),0),show=new Date()<=new Date(OFFER_BY+'T23:59')||paid>=OFFER;
+ $('goal').parentNode.hidden=!show;$('goal').style.width=Math.min(100,paid/OFFER*100)+'%';
+ $('goalt').textContent=`Budget: $${D.info.budget} a day.`+(!show?'':paid>=OFFER?` We spent the $${OFFER} needed for Google's $${OFFER} in free ads.`:` Google's offer: once we spend $${OFFER} by February 25, they give us $${OFFER} in free ads. We are at ${cash(paid)}.`);
+ const last=D.days.slice(-(innerWidth<600?7:14)),max=Math.max(1,...last.map(d=>+d.clicks));
+ $('cols').innerHTML=last.map((d,i)=>{const s=d.addr+d.call,w=Math.max(0,d.clicks-s),h=n=>n/max*140,l=day(d.d,{weekday:'short',day:'numeric'});return `<button data-i="${i}" aria-label="${e(l)}: ${+d.clicks} clicks, ${+s} address or call"><b>${+d.clicks}</b>${s?`<u style="height:${h(s)}px;background:var(--store)"></u>`:''}${w?`<u style="height:${h(w)}px;background:var(--blue)"></u>`:''}<small>${e(l)}</small></button>`}).join('');
+ const tell=i=>{const d=last[i];if(d)$('dayt').textContent=`${day(d.d,{weekday:'long',month:'short',day:'numeric'})}: ${pl(d.addr,'address tap')}, ${pl(d.call,'call tap')}, ${pl(Math.max(0,d.clicks-d.addr-d.call),'website visit')}, ${cash(+d.cost)} spent. Tap a day to see its details.`};
+ tell(last.length-1);$('cols').onclick=v=>{const b=v.target.closest('button');if(b)tell(+b.dataset.i)};
+ $('ads').innerHTML=D.ads.map(a=>`<div class="ad"><h3>${e(a.g)}${a.n?': '+e(a.n):''}</h3><span class="soft">Ad · sportsauxpucesquebec.com</span><div class="t">${link(url(a.u),e(a.t))}</div><div>${e(a.x)}</div><div class="tap">${link(MAPS,`<b>${+a.addr}</b>address`)}${link(TEL,`<b>${+a.call}</b>call`)}${link(url(a.u),`<b>${Math.max(0,a.c-a.addr-a.call)}</b>website`)}</div><p class="soft" style="margin:12px 0 0">${pl(+a.c,'click')} in total, shown ${pl(+a.v,'time')}, ${cash(+a.m)} spent</p></div>`).join('');
+ $('off').textContent=D.info.off.length?D.info.off.join(', ')+' ads are written but turned off for now.':'';
+ const rows=l=>l.map(r=>`<div class="row"><span>${e(r[0])}</span><b>${pl(+r[1],'click')}</b></div>`).join('');
+ $('src').innerHTML=rows(D.src.slice(0,10));$('kw').innerHTML=rows(D.kw);
+ $('srct').textContent=`The top searches since the ads started. Google shows us the exact words for ${+D.info.srcClicks} of the ${D.days.reduce((a,d)=>a+Number(d.clicks),0)} clicks.`;
+ $('all').innerHTML=Object.entries(D.all).map(([g,w])=>`<p><b>${e(g)}</b> (${w.length})</p><ul class="w">${w.map(x=>`<li>${e(x)}</li>`).join('')}</ul>`).join('');
+}
+function csv(t){const o=[];let r=[''],q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){r[r.length-1]+='"';i++}else q=false}else r[r.length-1]+=c}else if(c=='"')q=true;else if(c==',')r.push('');else if(c=='\n'){o.push(r);r=['']}else if(c!='\r')r[r.length-1]+=c}if(r[0])o.push(r);return o}
+async function load(tapped){
+ const b=$('refresh');b.disabled=true;b.textContent='Loading';$('msg').hidden=true;
+ try{
+  if(window.SNAP)D=window.SNAP;else{
+   const r=await fetch(`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:csv&headers=0&t=${Date.now()}`,{cache:'no-store',credentials:'omit'});
+   if(!r.ok)throw 0;const o={};for(const x of csv(await r.text()))if(x[0])o[x[0]]=JSON.parse(x[1]);
+   if(!o.info||!o.days)throw 0;const same=D&&D.info.updated==o.info.updated;D=o;
+   try{localStorage.setItem('ads',JSON.stringify(o))}catch{}
+   if(tapped){$('msg').hidden=false;$('msg').textContent=same?'You already have the latest numbers. New ones come in every hour.':'Updated with the latest numbers.'}
+  }
+  draw();
+  if(window.SNAP&&tapped){$('msg').hidden=false;$('msg').textContent='This is the preview, so its numbers stay fixed.'}
+ }catch{$('msg').hidden=false;$('msg').textContent='Could not load the latest numbers. Check the connection and tap Refresh.'}
+ b.disabled=false;b.textContent='Refresh';
+}
+try{const s=JSON.parse(localStorage.getItem('ads'));if(s&&!window.SNAP){D=s;draw()}}catch{}
+$('per').onclick=v=>{const b=v.target.closest('button');if(b&&D){P=+b.dataset.n;draw()}};
+$('refresh').onclick=()=>load(true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!window.SNAP)load(false)});
+load(false);
+}</script>
+</body></html>
